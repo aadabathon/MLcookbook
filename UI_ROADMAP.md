@@ -1,5 +1,8 @@
 # UI roadmap
 
+**Closed for v2.0.0 on 2026-12-09.** All stages in the accepted UI plan were
+delivered with v1.1. The details below record the design and verification.
+
 Requested by Adam on 2026-10-24. UI and dataset workflow improvements take priority over REST endpoints, the graph workshop, and further feature expansion.
 
 **v1.1 status — 2026-11-08:** stages 0–6 and the subsequent purple/math and

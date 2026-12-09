@@ -9,7 +9,7 @@ Python plus their data, and the optional **Programming** workspace provides a
 Python console, script editor and embedded Jupyter notebooks. See the
 [workbench guide](WORKBENCH.md) for data exchange, environments and saved files.
 
-**New to the app? Start with the [recipe tutorial](TUTORIAL.md):** all twelve recipes, one reusable practice CSV, how to read results, all three local LLM engines, and a repeatable prompt-research walkthrough.
+**New to the app?** The [recipe tutorial](TUTORIAL.md) covers all eleven recipes, a reusable practice CSV, report interpretation, and all three local LLM engines. Start with the [regression and classification walkthroughs](TUTORIAL.md#two-release-walkthroughs) to try a complete experiment.
 
 The core idea: you hand the library a pandas DataFrame, it gives you a typed `Dataset`, and every analysis returns a **structured, JSON-serializable result object** instead of printing or plotting. That keeps the analytical core independent of notebooks, CLIs, and web frontends, so it can later sit unchanged behind a FastAPI service.
 
@@ -76,20 +76,18 @@ Run `python examples/basic_usage.py` for a complete tour.
 
 ### Windows desktop download
 
-The v1.1.0 Windows package is `MLcookbook-v1.1.0-windows-x64.zip`; published
-packages and checksums are listed on the [GitHub releases page](https://github.com/aadabathon/MLcookbook/releases).
+The v2.0.0 Windows package is `MLcookbook-v2.0.0-windows-x64.zip`. Find the
+package and its checksum on the [GitHub releases page](https://github.com/aadabathon/MLcookbook/releases).
 Extract the entire archive and open `MLcookbook/MLcookbook.exe`. Keep the adjacent
 `_internal` folder with the executable. Python and the desktop runtime are bundled.
 Optional Programming uses a separately selected compatible Python environment;
 local generation also needs a chosen model or an existing local model server.
 
-Start on **Data** to import or query a dataset, or choose **Run example** inside a
-classical recipe. **Save experiment** writes a `.mlcb` snapshot of the effective
+Start on **Data** to import, query, or load an offline sample dataset. Classical
+recipes also offer **Run example**. **Save experiment** writes a `.mlcb` snapshot of the effective
 dataset, recipe settings and last report; **Open experiment** restores it offline.
 Kitchen and the Local LLM Research lab retain their own save formats. See the
-[v1.1 release notes](CHANGELOG.md#110---2026-11-08) for scope. The historical
-[v1.0.0 release](https://github.com/aadabathon/MLcookbook/releases/tag/v1.0.0)
-predates the current Data-first UI, local LLMs and workbench additions.
+[v2.0 release notes](CHANGELOG.md#200---2026-12-09) and the [roadmap closeout](ROADMAP.md).
 
 ### From source
 
@@ -115,7 +113,7 @@ pytest
 | `reproduction` | Portable completed linear-regression Python, checked typed data and recorded settings |
 | `programming` | Lazy optional external Python kernel/JupyterLab lifecycle and explicit typed dataset exchange |
 | `activity` | Standard-library bounded coordinator history and rotating diagnostic files; analytical functions remain silent |
-| `gathering` | Submodule-only `source_specs` / `fetch_dataset`: five bounded public-data connectors, typed snapshots and frozen JSON-safe query/units/retrieval provenance |
+| `gathering` | Submodule-only `source_specs` / `fetch_dataset`: seven bounded public-data connectors, typed snapshots and frozen JSON-safe query/units/retrieval provenance |
 | `preprocessing` | `PreprocessingConfig`, `build_preprocessor` (unfitted `ColumnTransformer`), `describe_preprocessor` (fitted values per column), `resolve_features` (shared feature selection + quality warnings) |
 | `evaluation` | `regression_metrics`, `classification_metrics` (binary or macro-averaged multiclass, per-class metrics), `cross_validate_pipeline` |
 | `statistics` | `correlation`, `chi_square`, `anova`, `association_scan` |
@@ -170,19 +168,23 @@ Copy the shape of an existing one:
 
 The completed [UI roadmap](UI_ROADMAP.md) provides a persistent sidebar with
 **Data** first, alongside **Data playground**, **Recipes**, **Kitchen**,
-**Local LLMs**, **Research** and **Programming**. The app opens
-on Data: import CSV/Parquet or query SQLite, inspect the preview, source roles,
-missing values and data checks, then choose a workflow. The sidebar identifies
-the active dataset; each recipe also identifies its own input. Typed prompts and
-fixed-group movement studies retain their separate input context.
+**Local LLMs**, **Research** and **Programming**. The app opens on **Data**, where
+you can import CSV/Parquet, query SQLite, or pick an offline sample dataset.
+Inspect the preview, source roles, missing values and data checks, then choose
+a workflow. The sidebar identifies the active dataset. Each recipe shows the
+input it will use, including typed prompts in Local LLMs.
+
+**Sample datasets** loads Diabetes, Wisconsin Breast Cancer, or Wine Cultivars
+as the active dataset. Choose a workflow and run it with your own settings.
+Saving an experiment embeds the sample rows for offline reopening.
 
 Data shows source roles read-only. Adjust role overrides inside each recipe; those edits remain scoped to that analysis and its saved experiment. Navigation restores unrun edits and completed reports without retraining. A failed import preserves the active data and recipe sessions; a successful replacement invalidates prior recipe results. Opening a saved experiment with ordinary data makes its embedded snapshot active. Data's CSV options persist separately from recipe controls.
 
-**[Data playground](DATA_PLAYGROUND.md)** fetches USGS earthquakes, Open Food Facts products, NASA exoplanets, Census ACS areas and Open-Meteo daily historical weather. Choose a source, filters, columns and maximum rows, then **Fetch preview**. Review the returned values, warnings and source details before **Use dataset** makes a copy active for recipes. Opening the page, changing sources and restoring its in-memory controls never contact an API. Fetch failures/cancellation retain the last completed preview and active data. Query edits mark a preview stale until the settings match again or a new fetch succeeds. Kitchen still captures active data explicitly.
+**[Data playground](DATA_PLAYGROUND.md)** opens with presets for California earthquakes, exoplanet mass and radius, World Bank life expectancy and income, and street trees in Queens. Pick a preset and **Fetch preview**. **Customize query** also gives access to Open Food Facts, Census ACS and Open-Meteo. Review the values, warnings and source details before **Use dataset** makes a copy active for recipes. Browsing presets or changing filters never contacts an API. Failed or cancelled fetches keep the last preview and active data. Query edits mark the preview stale until the settings match or a new fetch succeeds.
 
 **Download dataset** saves the full fetched table as CSV or typed Parquet into the repository's ignored `data/` folder, with a `source.json` provenance sidecar. Each explicit download gets a separate capture folder; it never fetches again or changes active data. Downloads require a completed preview matching the current query.
 
-Source/query, retrieval time, units, roles, warnings and the fetched-data fingerprint follow accepted data into recipe experiments and explicit Kitchen snapshots. Saved experiments reopen their complete typed data offline, without repeating API calls. Census requires a free API key, entered transiently and excluded from navigation state, saved metadata and displayed request URLs. All sources use bounded standard-library HTTPS; no dependency was added. Most sources allow up to 5,000 rows; Food Facts is limited to 500 products and its search requests are spaced to respect the provider's rate limit. Weather data are daily ERA5 estimates in UTC; chronological/grouped evaluation remains a separate choice beyond ordinary recipe row splits.
+Source/query, retrieval time, units, roles, warnings and the fetched-data fingerprint follow accepted data into recipe experiments and explicit Kitchen snapshots. Saved experiments reopen their complete typed data offline, without repeating API calls. Census requires a free API key, entered transiently and excluded from navigation state, saved metadata and displayed request URLs. All sources use bounded standard-library HTTPS. Most sources allow up to 5,000 rows; Food Facts and World Bank are limited to 500. Food Facts requests are spaced to respect the provider's rate limit. Weather data are daily ERA5 estimates in UTC; chronological/grouped evaluation remains a separate choice beyond ordinary recipe row splits.
 
 Opening a recipe never constructs a preset or runs an analysis. It restores your last view or waits for data and settings. **Run example** explicitly loads and runs a bundled dataset in the background. Afterward, **View example** restores that example's settings/results without rerunning, so even invalid unrun edits can be reopened and repaired. **Use my data** restores the recipe's own-data results and unrun edits. Examples stay separate from the active dataset; saved examples reopen offline without becoming ordinary input. Typed LLM prompts work without imported rows; row and structured workflows require a dataset.
 
@@ -241,7 +243,7 @@ evaluators remain separate work.
 
 ### Programming
 
-Install the matching ML Cookbook version (1.1.0) and its `programming` extra in a
+Install the matching ML Cookbook version (2.0.0) and its `programming` extra in a
 real Python 3.12+ environment, then select its interpreter in **Programming**.
 The Windows bundle supplies the interface; the selected environment runs the
 code. The script editor and QtConsole share one kernel; real

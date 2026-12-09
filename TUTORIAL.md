@@ -1,14 +1,12 @@
 # Using ML Cookbook
 
-A hands-on guide to all twelve desktop recipes, including the three Local LLM engines. Import your own data from the sidebar or explore a bundled example. The examples below are learning exercises, not evidence about real housing markets.
+A hands-on guide to all eleven desktop recipes, including the three Local LLM engines. Import your own data from the sidebar or explore a bundled example. The housing practice dataset is synthetic.
 
-This guide describes current source and local Windows builds. The published v1.0.0 download predates Local LLMs. See the [README](README.md) for installation, model setup, and the Python API overview.
-
-The existing Windows shortcut opens the restored black/violet UI at `dist/MLcookbook/MLcookbook.exe`. The immediately previous app is preserved at `dist/ui-before-restore/MLcookbook`, and the complete pre-redesign app at `dist/ui-original/MLcookbook`. Earlier UI previews remain at `dist/ui-stage1/MLcookbook` through `dist/ui-stage5/MLcookbook`, each with its matching runtime. Future review builds use `dist/ui-preview/MLcookbook`. Examples require an explicit action.
+See the [README](README.md) for the v2.0.0 Windows download, installation, model setup, and the Python API overview.
 
 ## Start with your data
 
-1. Launch the sidebar preview or source app. **Data** opens first. Click **Open CSV / Parquet…**; expand **CSV import options** first if you need another delimiter, encoding or extra missing markers.
+1. Launch ML Cookbook. **Data** opens first. Choose **Sample datasets** to load Diabetes, Wisconsin Breast Cancer, or Wine Cultivars offline. For your own file, choose **Open CSV / Parquet…** and expand **CSV import options** if you need another delimiter, encoding or extra missing markers.
 2. Review the preview, **Data checks**, source path/snapshot identity and **Columns and source roles**. Roles here are read-only; they describe statistical meaning and do not convert values.
 3. Click **Recipes**, then choose an analysis. It receives the active dataset and waits for your target/features and **Run Analysis**. No example is constructed for this visit.
 4. Adjust roles within that recipe if needed. Returning through **Data** or another recipe preserves its unrun choices and previous results; the Data page continues to show the original source roles.
@@ -35,6 +33,33 @@ While viewing an example, **Use my data** restores this recipe's own-data report
 An experiment saves one recipe, the full typed dataset snapshot, current controls, and the last completed report with the settings that produced it. It also keeps unrun edits. Reopening does not train, contact an inference server, or reread the original CSV/model files. Model weights and fitted classical estimators are not embedded. A failed run leaves the previous completed report visible.
 
 Use **Recipe reference** for applicability, assumptions, parameter meaning, interpretation and limitations. Expand **Python API** there only when you need the callable signature. Expand **Run details** above a completed report to inspect the input/settings recorded for that result and any available runtime/timestamp details. This temporary disclosure does not alter the experiment. A banner appears when settings differ from the displayed result; reverting the changes hides it. The footer shows progress, completion or errors and clears after valid edits.
+
+## Two release walkthroughs
+
+### Predict diabetes progression and reproduce the run
+
+Can a linear combination of the baseline measurements predict the one-year
+progression score? The bundled Diabetes dataset contains 442 observations and
+ten baseline predictors. The score is a numeric outcome from the original study.
+[scikit-learn Diabetes dataset](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_diabetes.html)
+
+1. On **Data**, choose **Sample datasets → Diabetes**. Under **Analyze this dataset**, choose **Regression**, set the target to `progression`, select **Linear regression**, and click **Open workflow**. Leave the predictors selected and run with the default ordinary least squares settings.
+2. Compare the held-out **Test set** RMSE with the training cross-validation RMSE. Test RMSE measures the magnitude of errors in progression-score units. In **Actual vs predicted**, distance from the diagonal shows individual test errors. Use **Residual checks** to inspect the training residuals and review the warnings. A single row-wise split gives a baseline for this dataset. A clinical deployment would require separate validation on the intended population.
+3. Choose **Save experiment…** and reopen the `.mlcb` with **Open experiment…**. Compare the restored **Run details**, test metrics and plots. Click **Python for this run → Export Python and data…**. Run the exported `run.py` in the compatible Python environment described in the [workbench guide](WORKBENCH.md#inspect-activity-and-reproduce-a-run). Compare its `test_metrics` with the report, allowing for display rounding. The export uses the recorded run and its Parquet snapshot.
+
+### Classify wine cultivars and review held-out errors
+
+Can the chemical measurements identify the cultivar? The bundled Wine Cultivars
+dataset contains 178 wines from three cultivars with 13 measured features.
+[scikit-learn Wine dataset](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html)
+
+1. On **Data**, choose **Sample datasets → Wine Cultivars**. Under **Analyze this dataset**, choose **Classification**, set `cultivar` as the target, select **Logistic regression**, and click **Open workflow**. Run the default multiclass setup.
+2. Read the training cross-validation and the separate held-out accuracy and macro F1. In the **Confusion matrix**, rows are actual classes and columns are predicted classes. Off-diagonal counts identify which classes the model confused. If this split shows zero misclassifications, inspect the per-class support to see how few wines substantiate each score. The split is stratified by cultivar and measures performance on rows from this collection.
+3. Save and reopen the `.mlcb`. Compare class labels, confusion counts, warnings and **Run details**. The saved report and typed input support offline review of the recorded result.
+
+For a short demo, load Wine Cultivars, run the default classifier, then save and
+reopen it. The restored confusion matrix and **Run details** are available as
+soon as the saved snapshot opens.
 
 ## Choose a recipe
 

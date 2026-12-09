@@ -2,17 +2,34 @@
 
 Originally features left for hands-on implementation; most were built at Adam's request on 2026-10-12 (marked [x]). Each should follow the existing patterns: schema-validated inputs, frozen result dataclasses with warnings, leakage-safe pipelines, sklearn/scipy for the math.
 
+## Roadmap closeout for v2.0.0
+
+ML Cookbook is entering a development pause. This file keeps the original
+curriculum and delivery history. Checked items describe shipped work. Unchecked
+items record the original proposals and are closed without an implementation
+commitment.
+
+| Plan | Disposition |
+| --- | --- |
+| [v2.0 consolidation](V2_ROADMAP.md) | Closed around two supported journeys: tabular regression with Python reproduction and classification with held-out results and offline reopening. Movement Study belongs to the PSoC6 companion. |
+| [Desktop UI](UI_ROADMAP.md) and [dataset-first workbench](WORKBENCH_PLAN.md) | Completed. The shipped Data-first layout, explicit examples, SQLite intake, Activity, Python reproduction and optional Programming workspace carry forward. |
+| Kitchen and local inference in this roadmap | Closed with the existing graph editor, typed tabular/vector operations, offline `.mlck` files, three local inference engines and structured row workflows. Kitchen LLM and Fit/Predict nodes, managed runtime setup and other graph proposals are archived. |
+| [Local LLM Research](LOCAL_LLMS_ROADMAP.md) | Closed with GGUF inventory/comparison, CPU graph capture, server trials, offline `.mlcl` saves and JSON export. Later inspection, benchmarking, evaluation and embedding proposals are archived. |
+| Classical ML and infrastructure curriculum below | Archived, including mutual information, hyperparameter search, broader comparison, grouped/temporal evaluation, row helpers, additional formats and databases, larger-data workflows, general result/model export, plotting, REST, mypy and property-based tests. |
+
+The [release notes](CHANGELOG.md#200---2026-12-09) describe the version's changes.
+
 ## v1.1 release scope
 
 v1.1 closes the features already implemented since v1.0: the Data-first UI,
 Movement Study, local LLM engines and structured workflows, Kitchen/vector
 composition, Data playground, the initial Local LLM Research lab, Research
-timeline and dataset-first workbench. Final source and Windows candidate
-verification have passed; archive delivery and publication complete the release. See
-[the release notes](CHANGELOG.md) and [workbench plan](WORKBENCH_PLAN.md).
+timeline and dataset-first workbench. The verified Windows archive was published
+with [v1.1.0](https://github.com/aadabathon/MLcookbook/releases/tag/v1.1.0).
+See the [release notes](CHANGELOG.md#110---2026-11-08) and [workbench plan](WORKBENCH_PLAN.md).
 
-Remaining work is deferred beyond v1.1, grouped here so release closure does not
-depend on completing every original proposal:
+The v1.1 closeout recorded the following open proposals. Their current
+dispositions are in the v2.0.0 closeout above.
 
 - **Analysis and evaluation:** hyperparameter search, broader/classification
   comparison, general grouped/temporal evaluation and public Dataset row helpers.
@@ -29,9 +46,9 @@ depend on completing every original proposal:
 - **Exports and infrastructure:** general standalone recipe metrics/predictions,
   fitted-model persistence, a plotting API, FastAPI, mypy and property-based tests.
 
-Training/fine-tuning, multimodal/tool workflows and other research proposals also
-remain separate choices. Unchecked original stage criteria may include delivered
-subsets; completion notes identify what exists. Future scopes are not marked done.
+The archive also retains training/fine-tuning and multimodal/tool proposals.
+Unchecked original criteria may include delivered subsets, which the milestone
+notes describe.
 
 ## Completed desktop UI and dataset workflow
 
@@ -51,8 +68,7 @@ lifecycle and fresh Windows candidate verification passed on 2026-11-08,
 including genuine notebooks, explicit cross-session snapshot returns, offline
 reopening and real local inference. All five stages are complete; [ADAM.md](ADAM.md)
 records the evidence. The complete Windows archive and freshly extracted
-application are also verified; GitHub publication completes release delivery.
-The installed shortcut bundle is preserved.
+application were verified and the release was published as v1.1.0.
 
 This milestone does not add network database drivers, general grouped/time
 evaluation, arbitrary-Python Kitchen nodes or live Python-memory persistence.
