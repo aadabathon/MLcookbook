@@ -1,5 +1,8 @@
 # Dataset-first workbench plan
 
+**Closed for v2.0.0 on 2026-12-09.** All five stages shipped with v1.1. The
+[workbench guide](WORKBENCH.md) covers the current release.
+
 Planned on 2026-11-03 and implemented after Adam's explicit approval. This
 document retains the delivery criteria; [WORKBENCH.md](WORKBENCH.md) describes
 the resulting interface and supported behavior.

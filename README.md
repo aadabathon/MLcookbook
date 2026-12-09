@@ -9,7 +9,7 @@ Python plus their data, and the optional **Programming** workspace provides a
 Python console, script editor and embedded Jupyter notebooks. See the
 [workbench guide](WORKBENCH.md) for data exchange, environments and saved files.
 
-**New to the app? Start with the [recipe tutorial](TUTORIAL.md):** all twelve recipes, one reusable practice CSV, how to read results, all three local LLM engines, and a repeatable prompt-research walkthrough.
+**New to the app?** The [recipe tutorial](TUTORIAL.md) covers all eleven recipes, a reusable practice CSV, report interpretation, and all three local LLM engines. Start with the [regression and classification walkthroughs](TUTORIAL.md#two-release-walkthroughs) to try a complete experiment.
 
 The core idea: you hand the library a pandas DataFrame, it gives you a typed `Dataset`, and every analysis returns a **structured, JSON-serializable result object** instead of printing or plotting. That keeps the analytical core independent of notebooks, CLIs, and web frontends, so it can later sit unchanged behind a FastAPI service.
 
@@ -76,20 +76,18 @@ Run `python examples/basic_usage.py` for a complete tour.
 
 ### Windows desktop download
 
-The v1.1.0 Windows package is `MLcookbook-v1.1.0-windows-x64.zip`; published
-packages and checksums are listed on the [GitHub releases page](https://github.com/aadabathon/MLcookbook/releases).
+The v2.0.0 Windows package is `MLcookbook-v2.0.0-windows-x64.zip`. Find the
+package and its checksum on the [GitHub releases page](https://github.com/aadabathon/MLcookbook/releases).
 Extract the entire archive and open `MLcookbook/MLcookbook.exe`. Keep the adjacent
 `_internal` folder with the executable. Python and the desktop runtime are bundled.
 Optional Programming uses a separately selected compatible Python environment;
 local generation also needs a chosen model or an existing local model server.
 
-Start on **Data** to import or query a dataset, or choose **Run example** inside a
-classical recipe. **Save experiment** writes a `.mlcb` snapshot of the effective
+Start on **Data** to import, query, or load an offline sample dataset. Classical
+recipes also offer **Run example**. **Save experiment** writes a `.mlcb` snapshot of the effective
 dataset, recipe settings and last report; **Open experiment** restores it offline.
 Kitchen and the Local LLM Research lab retain their own save formats. See the
-[v1.1 release notes](CHANGELOG.md#110---2026-11-08) for scope. The historical
-[v1.0.0 release](https://github.com/aadabathon/MLcookbook/releases/tag/v1.0.0)
-predates the current Data-first UI, local LLMs and workbench additions.
+[v2.0 release notes](CHANGELOG.md#200---2026-12-09) and the [roadmap closeout](ROADMAP.md).
 
 ### From source
 
@@ -115,7 +113,7 @@ pytest
 | `reproduction` | Portable completed linear-regression Python, checked typed data and recorded settings |
 | `programming` | Lazy optional external Python kernel/JupyterLab lifecycle and explicit typed dataset exchange |
 | `activity` | Standard-library bounded coordinator history and rotating diagnostic files; analytical functions remain silent |
-| `gathering` | Submodule-only `source_specs` / `fetch_dataset`: five bounded public-data connectors, typed snapshots and frozen JSON-safe query/units/retrieval provenance |
+| `gathering` | Submodule-only `source_specs` / `fetch_dataset`: seven bounded public-data connectors, typed snapshots and frozen JSON-safe query/units/retrieval provenance |
 | `preprocessing` | `PreprocessingConfig`, `build_preprocessor` (unfitted `ColumnTransformer`), `describe_preprocessor` (fitted values per column), `resolve_features` (shared feature selection + quality warnings) |
 | `evaluation` | `regression_metrics`, `classification_metrics` (binary or macro-averaged multiclass, per-class metrics), `cross_validate_pipeline` |
 | `statistics` | `correlation`, `chi_square`, `anova`, `association_scan` |
@@ -245,7 +243,7 @@ evaluators remain separate work.
 
 ### Programming
 
-Install the matching ML Cookbook version (1.1.0) and its `programming` extra in a
+Install the matching ML Cookbook version (2.0.0) and its `programming` extra in a
 real Python 3.12+ environment, then select its interpreter in **Programming**.
 The Windows bundle supplies the interface; the selected environment runs the
 code. The script editor and QtConsole share one kernel; real

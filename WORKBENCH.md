@@ -86,7 +86,7 @@ embedded JupyterLab notebook view. They start only when requested.
 
 The Windows desktop bundle includes the Programming interface. Code and
 notebooks run in a separately installed Python 3.12+ environment containing the
-**same ML Cookbook version as the app** (1.1.0 for this release), pandas/pyarrow
+**same ML Cookbook version as the app** (2.0.0 for this release), pandas/pyarrow
 and the programming extra. Selecting an interpreter does not install packages.
 
 From a matching ML Cookbook source directory (containing `pyproject.toml`), create

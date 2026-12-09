@@ -54,7 +54,7 @@ if _TYPE_CHECKING:
     from mlcookbook.statistics.groups import AnovaResult, anova
     from mlcookbook.statistics.scan import AssociationScanResult, association_scan
 
-__version__ = "1.1.0"
+__version__ = "2.0.0"
 
 __all__ = [
     "AnovaResult",

@@ -1,5 +1,15 @@
 # Local LLMs research roadmap
 
+**Closed for v2.0.0 on 2026-12-09.** The first delivered slice remains part of
+Local LLMs. The broader original criteria below are preserved as research notes.
+
+| Stages | Disposition |
+| --- | --- |
+| 0–2. Lab foundation, GGUF and graphs | Shipped bounded single-file GGUF inventory/comparison, pinned Windows CPU prefill/decode graph capture and phase exploration, checked offline lab archives and JSON export. Broader runtime capability coverage, shard sets and numerical weight samples are archived. |
+| 3. Performance | Shipped serial server trials with separate client and backend measurements. Native benchmark import, runtime profiles and wider trial controls are archived. |
+| 4–8. Further research | Token/sampling inspection, controlled sweeps, graph/device profiling, intermediate tensors, embeddings/retrieval and Kitchen integration are archived. |
+| 9. Verification | The [research guide](LLM_RESEARCH.md) and [delivery record](ADAM.md) describe the supported slice and its verification. The full planned research matrix is archived. |
+
 Requested by Adam on 2026-10-29, with the initial inspection/performance implementation subsequently authorized. Expand the existing **Local LLMs → llama.cpp server** option into a model inspection, performance and experimentation workbench. Bring compatible capabilities to Ollama while preserving each engine's native information. Internal compute-graph inspection and the performance lab are the first priorities.
 
 This document plans the work; it does not implement the milestones or authorize implementing them merely because they appear here. Deliver explicitly requested stages end to end: core, native GUI, persistence, tests, documentation and Windows preview verification. Effort sizes below are relative, not delivery dates.

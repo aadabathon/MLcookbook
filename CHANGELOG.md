@@ -1,8 +1,19 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 - 2026-12-09
+
+This is the final planned ML Cookbook release before a development pause. It
+consolidates the Data-first desktop workflows and closes the active [roadmaps](ROADMAP.md).
 
 - Movement Study moved to the standalone app in the [PSoC6 analysis repository](https://github.com/aadabathon/PSoC6-logging-ML). Open its saved Movement Study `.mlcb` files there.
+- Data can load the bundled Diabetes, Wisconsin Breast Cancer, and Wine Cultivars sample datasets offline.
+- Data playground adds four live query presets and support for World Bank Indicators and NYC Street Trees. Select a preset and click **Fetch preview** to run its query.
+- The [tutorial](TUTORIAL.md#two-release-walkthroughs) follows a regression run through Python reproduction and a classification run through offline review of held-out errors.
+- Ordinary recipe experiments, Kitchen graphs and Local LLM Research labs retain their `.mlcb`, `.mlck` and `.mlcl` save formats. Movement Study's former Python API and launch actions live in the companion project.
+
+Extract the full Windows x64 ZIP and keep `_internal` beside `MLcookbook.exe`.
+The release includes a SHA-256 checksum. Optional Programming uses a separate
+Python environment with ML Cookbook 2.0.0 installed.
 
 ## 1.1.0 - 2026-11-08
 
